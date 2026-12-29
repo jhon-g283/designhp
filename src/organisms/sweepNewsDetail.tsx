@@ -50,7 +50,6 @@ const NewsDetailComponent = ({ newsId }: NewsDetailProps) => {
   useEffect(() => {
     // console.log('useEffect dispatch fetching information');
     dispatch(fetchInfomations(''));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
 
   // idからニュースを絞り込む
