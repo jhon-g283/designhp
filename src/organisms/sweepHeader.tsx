@@ -21,7 +21,7 @@ const Header = () => {
 
   // アニメーション用のフラグ
   const [animationFlag, setAnimationFlag] = useState(false);
-  const [firstFlag, setFirstFlag] = useState(false);
+  const [prevCartCount, setPrevCartCount] = useState(cartCount);
 
   // 切り替え用関数
   const switchMenu = () => {
@@ -31,22 +31,25 @@ const Header = () => {
   // アニメーション用のカート数（-1）
   const preCartNumber = cartCount - 1 > 0 ? cartCount - 1 : 0;
 
+  // 初期表示時はアニメーションせず、カート数の変化時だけフラグを立てる
+  if (cartCount !== prevCartCount) {
+    setPrevCartCount(cartCount);
+    setAnimationFlag(cartCount !== 0);
+  }
+
   useEffect(() => {
-    if (!firstFlag) {
-      // 初期表示時にはアニメーション用フラグを動かさない
-      setFirstFlag(true);
-    } else {
-      // カート数が変更したらアニメーション用フラグを切り替えて数秒後に戻す
-      if (cartCount !== 0) {
-        setAnimationFlag(true);
-        setTimeout(() => {
-          setAnimationFlag(false);
-        }, 700);
-      }
+    if (!animationFlag) {
+      return;
     }
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cartCount]);
+    // カート数が変更したらアニメーション用フラグを数秒後に戻す
+    const timeoutId = setTimeout(() => {
+      setAnimationFlag(false);
+    }, 700);
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [animationFlag, cartCount]);
 
   return (
     <>

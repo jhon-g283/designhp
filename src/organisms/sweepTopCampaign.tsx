@@ -18,7 +18,6 @@ const CampaignComponent = () => {
     // console.log('useEffect dispatch fetching information');
 
     dispatch(fetchPickUpItemList('1,2,3,4'));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
 
   // Redux:ピックアップ商品

@@ -20,7 +20,6 @@ const VoiceComponent = () => {
     // console.log('useEffect dispatch fetching information');
 
     dispatch(fetchReviewItemList(''));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
 
   // Redux:ピックアップ商品
